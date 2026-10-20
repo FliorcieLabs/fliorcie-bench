@@ -11,6 +11,9 @@ def _measured_noop() -> None:
 
 
 def run_demo_benchmark(iterations: int = 100) -> BenchRecord:
+    if iterations < 1:
+        # A record with no measurements must not be reported as VERIFIED.
+        raise ValueError("iterations must be at least 1")
     durations: list[float] = []
     for _ in range(iterations):
         start = time.perf_counter_ns()
