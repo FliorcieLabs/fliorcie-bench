@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fliorcie-bench"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local benchmark records and conformance reports for Fliorcie Community."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,9 +12,21 @@ license = {text = "Apache-2.0"}
 authors = [{name = "Fliorcie Labs"}]
 dependencies = []
 
+[project.optional-dependencies]
+# Real LLMWitness scenarios. Pinned to source: no PyPI release has the journal
+# and evidence-bundle APIs yet.
+llmwitness = [
+    "llmwitness @ git+https://github.com/FliorcieLabs/LLMWitness.git@2d17b29895f54bd01307c55052637a1fa7826d1b",
+]
+dev = ["pytest>=7.4", "ruff>=0.8"]
+
 [project.scripts]
 fl-bench = "fliorcie_bench.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
